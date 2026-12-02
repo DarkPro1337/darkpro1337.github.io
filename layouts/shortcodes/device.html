@@ -1,0 +1,47 @@
+{{ $title := .Get "title" }}
+{{ $image := .Get "image" }}
+{{ $alt := .Get "alt" | default $title }}
+{{ $label := .Get "label" }}
+{{ $icon := .Get "icon" }}
+{{ $caption := .Get "caption" }}
+{{ $query := .Get "search" | default $title }}
+{{ $searchLabel := printf "Search DuckDuckGo for %s" $query }}
+{{ if eq .Page.Language.Lang "ru" }}
+  {{ $searchLabel = printf "Искать в DuckDuckGo: %s" $query }}
+{{ end }}
+{{ $searchIcon := resources.Get "icons/search.svg" }}
+{{ if not $searchIcon }}
+  {{ errorf "device shortcode: search icon not found in %q" .Page.Path }}
+{{ end }}
+{{ if not $title }}
+  {{ errorf "device shortcode: missing title in %q" .Page.Path }}
+{{ end }}
+{{ if not $image }}
+  {{ errorf "device shortcode: missing image for %q in %q" $title .Page.Path }}
+{{ end }}
+{{ if and $label (not $icon) }}
+  {{ errorf "device shortcode: label %q requires icon in %q" $label .Page.Path }}
+{{ end }}
+{{ $src := $image }}
+{{ if not (hasPrefix $image "/") }}
+  {{ $src = printf "/about/devices/img/%s" $image }}
+{{ end }}
+<div class="flex max-w-prose items-center rounded-md border border-neutral-200 bg-white p-4 shadow dark:border-neutral-700 dark:bg-neutral-800">
+  <div class="flex-none pe-4">
+    <img src="{{ $src }}" alt="{{ $alt }}" class="w-24 rounded-md">
+  </div>
+  <div>
+    {{ with $label }}
+      <div class="mt-2 pl-5 text-sm text-neutral-600 dark:text-neutral-400">{{ with $icon }}{{ partial "icon-svg.html" (dict "name" . "path" $.Page.Path "caller" "device") }} {{ end }}{{ $label }}</div>
+    {{ end }}
+    <h2 class="device-title text-xl mt-0 font-semibold text-neutral-800 dark:text-neutral{{ with $caption }} mb-0{{ end }}">{{ $title }}<a class="device-search" href="https://duckduckgo.com/?q={{ $query | urlquery }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $searchLabel }}" title="{{ $searchLabel }}">{{ $searchIcon.Content | safeHTML }}</a></h2>
+    {{ if strings.TrimSpace .Inner }}
+      <div class="mt-2 pl-5 text-sm text-neutral-600 dark:text-neutral-400">
+        {{ .Inner }}
+      </div>
+    {{ end }}
+    {{ with $caption }}
+      <div class="mt-2 pl-5 text-sm text-neutral-600 dark:text-neutral-400">{{ . }}</div>
+    {{ end }}
+  </div>
+</div>

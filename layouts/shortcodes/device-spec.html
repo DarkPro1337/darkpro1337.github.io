@@ -1,0 +1,5 @@
+{{ $icon := .Get "icon" }}
+{{ if not $icon }}
+  {{ errorf "device-spec shortcode: missing icon in %q" .Page.Path }}
+{{ end }}
+<div class="device-spec">{{ partial "icon-svg.html" (dict "name" $icon "path" .Page.Path "caller" "device-spec") }} {{ .Inner | strings.TrimSpace }}</div>

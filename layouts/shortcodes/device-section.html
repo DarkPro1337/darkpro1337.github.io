@@ -1,0 +1,10 @@
+{{ $title := .Get "title" }}
+{{ if not $title }}
+  {{ errorf "device-section shortcode: missing title in %q" .Page.Path }}
+{{ end }}
+<div>
+  <h2 class="text-2xl font-extrabold text-neutral-900 dark:text-neutral">{{ $title }}</h2>
+  <div class="mt-4 grid gap-4">
+    {{ .Inner }}
+  </div>
+</div>

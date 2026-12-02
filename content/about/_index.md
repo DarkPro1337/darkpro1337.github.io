@@ -18,10 +18,6 @@ showComments: false
 
 I’m a software developer based in Yerevan, Armenia. I work primarily with **C#**, focusing on automation, internal tools, and service integrations. I also have experience building **WPF** applications and developer tools. I enjoy creating practical solutions that make everyday workflows smoother and more convenient.
 
-{{< button-alt href="devices" >}}
-{{< icon "gear" >}} My Devices
-{{< /button-alt >}}
-
 ### Pet Projects
 
 - [**Arcomage**](https://github.com/DarkPro1337/Arcomage) — A fan-made remake of the classic Arcomage card game, built with **Godot Engine 4 (.NET)**. [Read the devlogs](/tags/arcomage/).

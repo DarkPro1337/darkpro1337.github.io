@@ -1,0 +1,9 @@
+{{ $name := .name }}
+{{ $icon := resources.Get (printf "icons/%s.svg" $name) }}
+{{ if $icon }}
+  <span class="icon" style="display: inline-block; vertical-align: middle; position: relative; top: -0.125em;">
+    {{ $icon.Content | safeHTML }}
+  </span>
+{{ else }}
+  {{ errorf `Shortcode %q error in %q: resource %q not found.` (.caller | default "icon") .path (printf "icons/%s.svg" $name) }}
+{{ end }}
